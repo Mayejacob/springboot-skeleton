@@ -16,7 +16,7 @@ jobs:
           java-version: '21'
           cache: maven
       - run: ./mvnw -B clean verify
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: coverage
           path: target/site/jacoco
