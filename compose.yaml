@@ -1,0 +1,68 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-skeleton}
+      POSTGRES_USER: ${DB_USERNAME:-skeleton}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+  redis:
+    image: redis:7-alpine
+    profiles: [redis]
+    ports: ["127.0.0.1:6379:6379"]
+  minio:
+    image: ${MINIO_IMAGE:-quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z}
+    profiles: [minio]
+    command: server /data
+    environment:
+      MINIO_ROOT_USER: localdev
+      MINIO_ROOT_PASSWORD: ${DB_PASSWORD}
+    ports: ["127.0.0.1:9000:9000"]
+  rustfs:
+    image: rustfs/rustfs@sha256:2b7ab5b97481d4670de29826b09999ec809ad94e1825cec39642023477742620
+    profiles: [rustfs]
+    command: /data
+    environment:
+      RUSTFS_ACCESS_KEY: localdev
+      RUSTFS_SECRET_KEY: ${DB_PASSWORD}
+    ports: ["127.0.0.1:9000:9000"]
+  rabbitmq:
+    image: rabbitmq:4-alpine
+    profiles: [rabbitmq]
+    ports: ["127.0.0.1:5672:5672"]
+  worker:
+    profiles: [worker]
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file: .env
+    command: ["--spring.main.web-application-type=none"]
+    healthcheck:
+      disable: true
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      JWT_PRIVATE_KEY_PATH: ""
+      JWT_PUBLIC_KEY_PATH: ""
+      DB_HOST: postgres
+      DB_PORT: 5432
+      MAIL_HOST: mailpit
+      REDIS_HOST: ${WORKER_REDIS_HOST:-redis}
+      LOG_PATH: /app/logs/worker
+      JOBS_ENABLED: "true"
+      JOB_WORKER_ENABLED: "true"
+volumes:
+  pgdata:

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(content)">
+<head><meta charset="utf-8"><title th:text="${subject}">Account</title></head>
+<body style="margin:0;background:#f1f5f8;font:16px/1.6 Arial,sans-serif;color:#263952">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+<tr><td align="center" style="padding:36px 12px">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;text-align:left;background:white;border-radius:14px">
+<tr><td style="padding:23px 32px;background:#102941;color:white;border-radius:14px 14px 0 0;border-top:5px solid #28c4ac;font-weight:bold" th:text="${appName}">Application</td></tr>
+<tr><td style="padding:32px">
+<h1 style="font-size:25px;line-height:1.25;margin:0 0 24px" th:text="${subject}">Account update</h1>
+<p>Hello <span th:text="${name}">there</span>,</p>
+<th:block th:replace="${content}"></th:block>
+</td></tr>
+<tr><td style="border-top:1px solid #e2e9ef;padding:20px 32px;font-size:13px;color:#53647a">Sent by <span th:text="${appName}"></span> · Please do not reply to this email.</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>

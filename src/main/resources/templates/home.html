@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="|${name} · API|">API</title>
+    <link rel="icon" href="data:,">
+    <style>
+        * { box-sizing: border-box }
+        body { margin: 0; color: #102941; background: #f3f7f8; font: 16px/1.5 "Avenir Next", "Segoe UI", sans-serif }
+        main { max-width: 1060px; margin: auto; padding: 0 clamp(22px,5vw,60px) 50px }
+        header, nav, a, button, .brand, .address { display: flex; align-items: center; gap: 10px }
+        header { padding: 26px 0; justify-content: space-between; border-bottom: 1px solid #cbdade }
+        .brand { font-weight: 700; letter-spacing: -.03em; font-size: 19px }
+        a, button { color: inherit; text-decoration: none; font: inherit; font-weight: 600 }
+        a:hover, button:hover { color: #006b61; text-decoration: underline; text-underline-offset: 4px }
+        :focus-visible { outline: 3px solid #087eab; outline-offset: 5px }
+        svg { flex: none }
+        .icon { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+        nav { gap: 24px; font-size: 14px }
+        #status::before { content: ""; width: 9px; height: 9px; background: #87949e; border-radius: 50%; box-shadow: 0 0 0 4px #dfe8eb }
+        #status[data-state=up]::before { background: #00826e; box-shadow: 0 0 0 4px #d2eee7 }
+        #status[data-state=down]::before { background: #b95028; box-shadow: 0 0 0 4px #fbe2d9 }
+        section { position: relative; padding: clamp(52px,9vw,100px) 0; isolation: isolate }
+        .stack { position: absolute; right: -2%; top: 50%; transform: translateY(-50%); width: 39%; z-index: -1 }
+        h1 { font-size: clamp(44px,6.5vw,76px); line-height: 1.03; margin: 14px 0 28px; letter-spacing: -.06em; max-width: 62%; overflow-wrap: anywhere }
+        code, small { font: 14px/1.4 ui-monospace, Menlo, monospace }
+        small { color: #006b61 }
+        .address { width: fit-content; max-width: 100%; background: white; border: 1px solid #cbdade; border-radius: 8px; padding: 7px 9px 7px 16px }
+        code { overflow-wrap: anywhere; min-width: 0 }
+        button { cursor: pointer; font-size: 13px; border: 0; background: #edf4f4; padding: 7px 10px; border-radius: 5px; gap: 6px }
+        button .icon { width: 16px; height: 16px }
+        .primary { background: #006b61; color: white; border-radius: 8px; padding: 14px 22px; width: fit-content; margin-top: 24px; gap: 20px }
+        .primary:hover { color: white; background: #00554e }
+        .row { padding: 20px 4px; gap: 18px; border-top: 1px solid #cbdade }
+        .row:last-of-type { border-bottom: 1px solid #cbdade }
+        .row span { flex: 1 }
+        .row .icon:first-child { color: #006b61; width: 26px; height: 26px }
+        .row em { display: block; color: #50677a; font-style: normal; font-size: 14px; font-weight: 400 }
+        @media (max-width: 740px) {
+            .stack { display: none }
+            h1 { max-width: 100% }
+            header, nav { flex-wrap: wrap; gap: 16px }
+            nav { font-size: 13px }
+            .row { gap: 12px }
+            code { font-size: 12px }
+        }
+    </style>
+</head>
+<body>
+<main>
+    <header>
+        <div class="brand">
+            <svg width="32" height="34" viewBox="0 0 32 34" aria-hidden="true">
+                <path fill="#102941" d="M0 24 16 15 32 24 16 33Z"/>
+                <path fill="#008878" d="M0 17 16 8 32 17 16 26Z"/>
+                <path fill="#28c4ac" d="M0 10 16 1 32 10 16 19Z"/>
+            </svg>
+            REST API
+        </div>
+        <nav aria-label="Service">
+            <a th:if="${github}" th:href="${github}">GitHub
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
+            </a>
+            <a id="status" aria-live="polite" th:href="@{/actuator/health/readiness}">Check readiness</a>
+        </nav>
+    </header>
+    <section aria-labelledby="name">
+        <svg class="stack" viewBox="0 0 360 350" aria-hidden="true">
+            <defs>
+                <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+                    <circle cx="8" cy="8" r="1.1" fill="#b6cdd0"/>
+                </pattern>
+                <g id="layer">
+                    <path d="M50 91v13l130 71 130-71V91Z" fill="currentColor"/>
+                    <path d="m50 91 130-71 130 71-130 71Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </g>
+            </defs>
+            <rect width="360" height="350" fill="url(#dots)"/>
+            <use href="#layer" y="145" color="#102941" fill="#264b61"/>
+            <use href="#layer" y="83" color="#00786f" fill="#28c4ac"/>
+            <use href="#layer" y="21" color="#102941" fill="#fff"/>
+            <g fill="none" stroke="#006b61" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="matrix(1 .54 -1 .54 180 112)">
+                <path d="M-24-17-41 0l17 17M24-17 41 0 24 17M8-26-8 26"/>
+            </g>
+            <path stroke="#102941" stroke-dasharray="4 5" d="M50 125v169m260-169v169M180 196v148"/>
+        </svg>
+        <small th:if="${version}" th:text="|v${version}|"></small>
+        <h1 id="name" th:text="${name}">API</h1>
+        <div class="address">
+            <code id="base" th:text="@{/api/v1}">/api/v1</code>
+            <button type="button" id="copy" aria-label="Copy API base URL" hidden style="display:none">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+                <span aria-live="polite">Copy</span>
+            </button>
+        </div>
+        <a class="primary" th:if="${swagger}" th:href="@{/swagger-ui.html}">Open Swagger UI
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+    </section>
+    <a class="row" th:if="${docs}" th:href="@{/v3/api-docs}">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H7q-2 0-2 3v3q0 3-3 3 3 0 3 3v3q0 3 2 3h2M15 3h2q2 0 2 3v3q0 3 3 3-3 0-3 3v3q0 3-2 3h-2"/></svg>
+        <span>OpenAPI specification<em>View the endpoints and schemas as JSON.</em></span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
+    </a>
+    <a class="row" th:if="${docs}" th:href="@{/postman.json}" download>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-5 9 5v10l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10M7 5l9 5"/></svg>
+        <span>Postman collection<em>Download requests for authentication, users and roles.</em></span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-6-6 6 6 6-6M4 16v5h16v-5"/></svg>
+    </a>
+    <a class="row" th:href="@{/actuator/health}">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h5l4-9 4 18 4-9h5"/></svg>
+        <span>Health check<em>View the current service status.</em></span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
+    </a>
+</main>
+<script>
+    const base = document.querySelector('#base');
+    base.textContent = new URL(base.textContent, location.origin).href;
+    const copy = document.querySelector('#copy');
+    if (navigator.clipboard) {
+        copy.hidden = false;
+        copy.style.display = '';
+        copy.onclick = async () => {
+            const label = copy.querySelector('span');
+            try {
+                await navigator.clipboard.writeText(base.textContent);
+                label.textContent = 'Copied';
+            } catch {
+                label.textContent = 'Select URL';
+                window.getSelection().selectAllChildren(base);
+            }
+            setTimeout(() => label.textContent = 'Copy', 2000);
+        };
+    }
+    const indicator = document.querySelector('#status');
+    async function refresh() {
+        if (document.hidden) return;
+        try {
+            const response = await fetch(indicator.href, {cache: 'no-store', signal: AbortSignal.timeout(5000)});
+            const ready = (await response.json()).status === 'UP';
+            indicator.dataset.state = ready ? 'up' : 'down';
+            indicator.textContent = ready ? 'API ready' : 'Not ready';
+        } catch {
+            indicator.dataset.state = 'unknown';
+            indicator.textContent = 'Status unavailable';
+        }
+    }
+    refresh();
+    setInterval(refresh, 30000);
+    document.addEventListener('visibilitychange', refresh);
+</script>
+</body>
+</html>
